@@ -78,11 +78,14 @@ INSTALLED_APPS = [
     "corsheaders",
     "drf_stripe",
     "django_crontab",
+    "django_tenants",
     # local apps
     "app.accounts",
     "app.auth",
     "app.courses",
     "app.support",
+
+
 ]
 
 DRF_STRIPE = {

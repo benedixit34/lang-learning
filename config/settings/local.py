@@ -1,53 +1,37 @@
 import os
-from distutils.util import strtobool
-
 from .base import *  # noqa F401
 
 DEBUG = os.getenv("DEBUG")
 
 DATABASES = {
     "default": {
-        "ENGINE": "django.db.backends.postgresql_psycopg2",
-        "NAME": os.getenv("DATABASE_NAME"),
-        "USER": os.getenv("DATABASE_USER"),
-        "PASSWORD": os.getenv("DATABASE_PASSWORD"),
-        "HOST": os.getenv("DATABASE_HOST"),
-        "PORT": 5432,
+        "ENGINE": "django_tenants.postgresql_backend",
+        "NAME": os.getenv("TEST_DB_NAME"),
+        "USER": os.getenv("TEST_DB_USER"),
+        "PASSWORD": os.getenv("TEST_DB_PASS"),
+        "HOST": os.getenv("TEST_DB_HOST"),
+        "PORT":  os.getenv("TEST_DB_PORT", 5432),
     }
 }
 
-# LOGGING = {
-#     "version": 1,
-#     "disable_existing_loggers": False,
-#     "formatters": {
-#         "standard": {"format": "%(asctime)s %(levelname)s %(name)s %(message)s"},
-#     },
-#     "handlers": {
-#         "console": {
-#             "level": "INFO",
-#             "class": "logging.StreamHandler",
-#             "formatter": "standard",
-#             "filters": [],
-#         },
-#     },
-#     "loggers": {
-#         logger_name: {
-#             "level": "WARNING",
-#             "propagate": True,
-#         }
-#         for logger_name in (
-#             "django",
-#             "django.request",
-#             "django.db.backends",
-#             "django.template",
-#             "cooking_core",
-#         )
-#     },
-#     "root": {
-#         "level": "DEBUG",
-#         "handlers": ["console"],
-#     },
-# }
+
+
+
+DATABASE_ROUTERS = (
+    'django_tenants.routers.TenantSyncRouter',
+)
+
+
+MIDDLEWARE += (
+    'django_tenants.middleware.main.TenantMainMiddleware',
+)
+
+
+
+TEMPLATES[0]["OPTIONS"]["context_processors"] += [
+    "django.template.context_processors.request",
+]
+
 
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST=os.getenv('EMAIL_HOST')

@@ -20,8 +20,6 @@ class IsSubscribed(BasePermission):
     
 
 class CanEnroll(BasePermission):
-
-
     def has_permission(self, request, view):
         user = request.user
        
