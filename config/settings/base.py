@@ -4,11 +4,12 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-load_dotenv()
-
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
+load_dotenv(os.path.join(BASE_DIR, '.env'))
+
+
 
 SECRET_KEY = os.getenv("SECRET_KEY")
 
@@ -60,7 +61,7 @@ CORS_EXPOSE_HEADERS = ["Set-Cookie"]
 
 # Application definition
 
-INSTALLED_APPS = [
+SHARED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -76,7 +77,6 @@ INSTALLED_APPS = [
     "rest_framework_simplejwt",
     "whitenoise",
     "corsheaders",
-    "drf_stripe",
     "django_crontab",
     "django_tenants",
     # local apps
@@ -87,6 +87,8 @@ INSTALLED_APPS = [
 
 
 ]
+
+
 
 DRF_STRIPE = {
     "STRIPE_API_SECRET": os.getenv("STRIPE_API_SECRET"),

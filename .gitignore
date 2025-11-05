@@ -34,6 +34,7 @@ venv.bak/
 
 # Ignore .env file with environment variables
 .env
+.env.local
 
 # Ignore IDE/editor specific files
 .vscode/

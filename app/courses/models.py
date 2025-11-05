@@ -3,7 +3,7 @@ from django.db import models
 from django.contrib.auth import get_user_model
 from app.accounts.models import Instructor
 from app.general.models import CreatedUpdated
-from drf_stripe.models import Product
+#from drf_stripe.models import Product
 
 User = get_user_model()
 
@@ -35,7 +35,7 @@ class CourseBundle(CreatedUpdated):
 
 
 class SpecialCourseBundle(CreatedUpdated):
-    product = models.ForeignKey(Product, on_delete=models.CASCADE)
+    #product = models.ForeignKey(Product, on_delete=models.CASCADE)
     course_bundle = models.ForeignKey(CourseBundle, on_delete=models.CASCADE)
 
 

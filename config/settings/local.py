@@ -1,7 +1,11 @@
 import os
 from .base import *  # noqa F401
+from dotenv import load_dotenv
 
+load_dotenv(os.path.join(BASE_DIR, '.env.local'))
 DEBUG = os.getenv("DEBUG")
+
+print("Loaded DB name:", os.getenv("TEST_DB_NAME"))
 
 DATABASES = {
     "default": {
@@ -10,17 +14,28 @@ DATABASES = {
         "USER": os.getenv("TEST_DB_USER"),
         "PASSWORD": os.getenv("TEST_DB_PASS"),
         "HOST": os.getenv("TEST_DB_HOST"),
-        "PORT":  os.getenv("TEST_DB_PORT", 5432),
+        "PORT":  os.getenv("TEST_DB_PORT"),
     }
 }
 
 
 
 
+
+TENANT_APPS = (
+    'app.schools',
+)
+
+TENANT_MODEL = "schools.Client"
+
+TENANT_DOMAIN_MODEL = "schools.Domain"
+
+
+INSTALLED_APPS = list(SHARED_APPS) + [app for app in TENANT_APPS if app not in SHARED_APPS]
+
 DATABASE_ROUTERS = (
     'django_tenants.routers.TenantSyncRouter',
 )
-
 
 MIDDLEWARE += (
     'django_tenants.middleware.main.TenantMainMiddleware',
